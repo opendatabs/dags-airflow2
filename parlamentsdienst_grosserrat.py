@@ -38,7 +38,7 @@ with DAG(
     "parlamentsdienst_grosserrat",
     default_args=default_args,
     description="Run the parlamentsdienst_grosserrat docker container",
-    schedule="*/15 * * * *",
+    schedule="*/15 7-21 * * *",
     catchup=False,
 ) as dag:
     dag.doc_md = __doc__

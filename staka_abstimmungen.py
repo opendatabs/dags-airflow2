@@ -1,9 +1,11 @@
 """
 # staka_abstimmungen
-This DAG updates the test and live version of the 2 datasets that cover the latest polls:
+This DAG uploads the latest poll results to the FTP folders of the test and live datasets:
 
-- [100141](https://data.bs.ch/explore/dataset/100141)
-- [100142](https://data.bs.ch/explore/dataset/100142)
+- [100343](https://data.bs.ch/explore/dataset/100343) (Details, test)
+- [100344](https://data.bs.ch/explore/dataset/100344) (Kennzahlen, test)
+- [100345](https://data.bs.ch/explore/dataset/100345) (Details)
+- [100346](https://data.bs.ch/explore/dataset/100346) (Kennzahlen)
 """
 
 from datetime import datetime, timedelta
@@ -42,13 +44,7 @@ with DAG(
         auto_remove="force",
         mount_tmp_dir=False,
         command="uv run -m etl",
-        private_environment={
-            **COMMON_ENV_VARS,
-            "ODS_PUSH_URL_100343": Variable.get("ODS_PUSH_URL_100343"),
-            "ODS_PUSH_URL_100344": Variable.get("ODS_PUSH_URL_100344"),
-            "ODS_PUSH_URL_100345": Variable.get("ODS_PUSH_URL_100345"),
-            "ODS_PUSH_URL_100346": Variable.get("ODS_PUSH_URL_100346"),
-        },
+        private_environment=COMMON_ENV_VARS,
         container_name="staka_abstimmungen",
         docker_url="unix://var/run/docker.sock",
         network_mode="bridge",
