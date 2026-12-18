@@ -70,7 +70,7 @@ with DAG(
                 type="bind",
             ),
             Mount(
-                source=f"/mnt/OGD-DataExch/HR/Lohntabelle",
+                source=f"/mnt/OGD-DataExch/HR-BS/Lohntabelle",
                 target="/code/data_orig",
                 type="bind",
             ),
